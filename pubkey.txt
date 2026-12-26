@@ -1,0 +1,8 @@
+url2md.dev response signing key
+key-id: url2md-2026-12
+algorithm: ed25519
+public-key-base64: 08rnJk/EC7DyB/A26V8/rY4pBDE5JbLRfrplRTNUzgo=
+
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA08rnJk/EC7DyB/A26V8/rY4pBDE5JbLRfrplRTNUzgo=
+-----END PUBLIC KEY-----

@@ -66,6 +66,38 @@ after the server (a cache or CDN). It cannot attest that the page was converted
 faithfully — only that the server signed what it sent. Static pages (`/about`,
 `/llms.txt`, …) are not signed; reader responses (`GET /<url>`, `POST /` batch) are.
 
+## Reference verifier (client side)
+
+`verify/url2md_verify.py` is a one-file verifier you can point at any URL you asked
+url2md.dev to read:
+
+```sh
+pip install cryptography beautifulsoup4 lxml
+python3 verify/url2md_verify.py https://example.com/ --allow-new-key   # first run pins the key
+python3 verify/url2md_verify.py https://example.com/                   # later runs
+```
+
+It does three things:
+
+1. **Signature check** — verifies `X-Signature` (Ed25519) over the exact response
+   body against a pinned public key (pin file `~/.url2md_pin.json`, written
+   atomically). A changed key for a known `X-Key-Id` is a hard failure; an unknown
+   `X-Key-Id` is refused unless you pass `--allow-new-key`.
+2. **Key anchor** — the same public key is mirrored in this repo (`pubkey.txt`), and
+   the verifier fetches that copy from
+   `raw.githubusercontent.com/WebWire-NL/url2md-guard/main/pubkey.txt`. The two
+   copies must agree, so pinning does not rest on url2md.dev alone.
+3. **Sanity check (optional, heuristic)** — compares the Markdown with the raw HTML
+   page: flags Markdown lines / links that are not in the page. It is a reason to
+   look, not proof: it cannot detect dropped content, and tables/quoting can give
+   false hits. `--no-sanity` skips it (and then no raw fetch is made).
+
+`--watch-static` additionally hash-pins the unsigned pages `/llms.txt` and `/about`
+and prints a note when one of them changes (a change is a note, not an alarm).
+
+`pubkey.txt` in this repo is a byte-for-byte mirror of
+<https://url2md.dev/pubkey.txt>; keep the two in sync on key rotation.
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE). The hosted service is provided as is:
