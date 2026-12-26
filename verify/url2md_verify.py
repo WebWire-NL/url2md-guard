@@ -226,7 +226,7 @@ def main():
     ap.add_argument("--no-sanity", action="store_true", help="skip the raw-page sanity check")
     ap.add_argument("--watch-static", action="store_true", help="also hash-pin /llms.txt and /about")
     args = ap.parse_args()
-    extra = ("?mode=" + args.mode) if args.mode else ""
+    extra = ("?u2m_mode=" + args.mode) if args.mode else ""
     if args.watch_static:
         watch_static()
     md, kid = fetch_signed(args.url, extra, args.allow_new_key)
